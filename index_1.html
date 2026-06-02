@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小滿運營管理 | Shirleen</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;background:#F5F5F5;color:#2D2D2D;min-height:100vh}
+.app{max-width:720px;margin:0 auto;padding:1.5rem 1rem}
+.brand-bar{background:#504644;border-radius:12px;padding:1rem 1.25rem;display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.brand-bar .logo{width:36px;height:36px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#fff;flex-shrink:0}
+.brand-bar h1{font-size:15px;font-weight:500;color:#fff;margin:0}
+.brand-bar p{font-size:12px;color:rgba(255,255,255,0.65);margin:0}
+.tabs{display:flex;gap:4px;margin-bottom:1.25rem;background:#EBEBEB;padding:4px;border-radius:8px;border:0.5px solid #DCDCDC}
+.tab{flex:1;padding:8px 6px;border:none;background:transparent;border-radius:6px;font-size:13px;cursor:pointer;color:#666;font-family:inherit}
+.tab.active{background:#fff;color:#2D2D2D;font-weight:500;border:0.5px solid #DCDCDC}
+.section{background:#fff;border:0.5px solid #E0E0E0;border-radius:12px;padding:1.25rem;margin-bottom:1rem}
+.section-title{font-size:12px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;font-weight:500;color:#2D2D2D;margin-bottom:6px}
+.field label .req{color:#E24B4A;margin-left:2px}
+.field label .hint{font-size:11px;font-weight:400;color:#888;margin-left:6px}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:14px;padding:8px 12px;border:0.5px solid #DCDCDC;border-radius:8px;background:#fff;color:#2D2D2D;outline:none;transition:border-color 0.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#504644}
+.field textarea{resize:vertical;min-height:80px;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-red{background:#FCEBEB;color:#A32D2D}
+.badge-amber{background:#FAEEDA;color:#854F0B}
+.badge-blue{background:#E6F1FB;color:#185FA5}
+.badge-gray{background:#F1EFE8;color:#5F5E5A}
+.issues-list{display:flex;flex-direction:column;gap:8px}
+.issue-item{padding:10px 12px;border-radius:8px;border:0.5px solid #E0E0E0;background:#F7F7F7}
+.issue-item .issue-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.issue-item .issue-title{font-size:13px;font-weight:500;color:#2D2D2D;flex:1}
+.btn-primary{width:100%;padding:12px;background:#504644;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s}
+.btn-primary:hover{background:#3d3534}
+.btn-secondary{padding:8px 14px;background:transparent;color:#2D2D2D;border:0.5px solid #BDBDBD;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit;transition:background 0.2s}
+.btn-secondary:hover{background:#F5F5F5}
+.btn-sm{padding:5px 10px;font-size:12px}
+.level-select{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.level-opt{padding:8px 10px;border:0.5px solid #DCDCDC;border-radius:8px;font-size:12px;cursor:pointer;text-align:center;color:#888;background:#fff;transition:all 0.15s}
+.level-opt:hover{border-color:#504644}
+.level-opt.sel-0{border-color:#A32D2D;background:#FCEBEB;color:#A32D2D}
+.level-opt.sel-1{border-color:#854F0B;background:#FAEEDA;color:#854F0B}
+.level-opt.sel-2{border-color:#185FA5;background:#E6F1FB;color:#185FA5}
+.level-opt.sel-3{border-color:#5F5E5A;background:#F1EFE8;color:#5F5E5A}
+.success-box{background:#EAF3DE;border:0.5px solid #97C459;border-radius:12px;padding:1.25rem;text-align:center;display:none;margin-top:1rem}
+.success-box h2{font-size:15px;font-weight:500;color:#3B6D11;margin-bottom:4px}
+.success-box p{font-size:13px;color:#639922}
+.email-preview{background:#fff;border:0.5px solid #E0E0E0;border-radius:12px;overflow:hidden;margin-top:1rem;display:none}
+.email-header{background:#F7F7F7;padding:12px 16px;border-bottom:0.5px solid #E0E0E0}
+.email-header-row{display:flex;gap:8px;align-items:baseline;margin-bottom:6px;font-size:13px}
+.email-header-row:last-child{margin-bottom:0}
+.email-label{color:#888;font-size:12px;min-width:42px;flex-shrink:0}
+.email-val{color:#2D2D2D;font-size:13px;font-weight:500}
+.email-body{padding:16px;font-size:13px;color:#2D2D2D;white-space:pre-wrap;line-height:1.7;max-height:300px;overflow-y:auto}
+.page{display:none}.page.active{display:block}
+.add-btn{display:flex;align-items:center;gap:6px;font-size:13px;color:#185FA5;background:none;border:none;cursor:pointer;padding:0;font-family:inherit}
+.new-issue-form{background:#F7F7F7;border:0.5px solid #E0E0E0;border-radius:8px;padding:12px;margin-top:8px;display:none}
+.status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-red{background:#E24B4A}.dot-amber{background:#EF9F27}.dot-green{background:#639922}.dot-blue{background:#378ADD}.dot-gray{background:#888}
+.email-btn{padding:10px 20px;background:#504644;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;transition:background 0.2s}
+.email-btn:hover{background:#3d3534}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2D2D2D;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+@media(max-width:500px){.row{grid-template-columns:1fr}.level-select{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand-bar">
+    <div class="logo">小</div>
+    <div>
+      <h1>小滿運營管理</h1>
+      <p id="today-date">每日同步 &amp; 事項追蹤</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('daily')"><i class="ti ti-clipboard-list"></i> 每日同步</button>
+    <button class="tab" onclick="switchTab('issues')"><i class="ti ti-list-check"></i> 事項追蹤</button>
+    <button class="tab" onclick="switchTab('dashboard')"><i class="ti ti-chart-bar"></i> 主管總覽</button>
+  </div>
+
+  <div id="page-daily" class="page active">
+    <div class="section">
+      <div class="section-title"><i class="ti ti-sun"></i> 基本資訊</div>
+      <div class="row">
+        <div class="field"><label>日期<span class="req">*</span></label><input type="date" id="f-date"></div>
+        <div class="field"><label>填寫時間<span class="req">*</span></label>
+          <select id="f-time"><option value="">選擇...</option><option>早上開店</option><option>即時更新</option><option>下午</option><option>晚上</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-star"></i> 今日前三重要事項</div>
+      <div class="field"><label>第一優先<span class="req">*</span></label><input type="text" id="f-p1" placeholder="最重要的一件事"></div>
+      <div class="field"><label>第二優先</label><input type="text" id="f-p2" placeholder="第二重要的事"></div>
+      <div class="field"><label>第三優先</label><input type="text" id="f-p3" placeholder="第三重要的事"></div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-alert-triangle"></i> 零級 / 一級事項</div>
+      <div class="field"><label>今日零級／一級事項<span class="hint">需立即處理或今日必須推進</span></label><textarea id="f-urgent" placeholder="例：Campbell 補貨確認、新人報到..."></textarea></div>
+      <div class="field"><label>今日截止事項</label><input type="text" id="f-deadline" placeholder="今天必須完成的事"></div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-notes"></i> 今日狀況</div>
+      <div class="field"><label>今日發生事項</label><textarea id="f-events" placeholder="今天發生了什麼？現場狀況、員工動態..."></textarea></div>
+      <div class="field"><label>昨日未完成 → 今日如何推進</label><textarea id="f-pending" placeholder="昨天沒做完的，今天怎麼處理？" style="min-height:60px"></textarea></div>
+      <div class="field"><label>今日已完成</label><textarea id="f-done" placeholder="今天做完了哪些事？" style="min-height:60px"></textarea></div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-flag"></i> 卡點與下一步</div>
+      <div class="field"><label>卡點</label><textarea id="f-block" placeholder="目前卡住、等待回覆的事項..." style="min-height:60px"></textarea></div>
+      <div class="row">
+        <div class="field"><label>下一步</label><textarea id="f-next" placeholder="接下來要做什麼？" style="min-height:60px"></textarea></div>
+        <div class="field"><label>下次回報時間</label><input type="text" id="f-report" placeholder="例：明天早上、下午5點"></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-user-check"></i> 主管確認</div>
+      <div class="field">
+        <label>需要 Mina 介入？</label>
+        <div class="level-select">
+          <div class="level-opt" id="yn-yes" onclick="toggleYN('yes')">是，需要介入</div>
+          <div class="level-opt" id="yn-no" onclick="toggleYN('no')">否，可自行處理</div>
+        </div>
+      </div>
+      <div class="field" id="f-manager-wrap" style="display:none">
+        <label>Mina 需要做什麼？</label>
+        <textarea id="f-manager" placeholder="請 Mina 決策或協助的具體內容..." style="min-height:60px"></textarea>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="submitDaily()"><i class="ti ti-mail"></i> 整理並預覽 Email</button>
+    <div class="success-box" id="daily-success">
+      <h2><i class="ti ti-check"></i> Email 已整理完成</h2>
+      <p>確認內容後點「開啟郵件寄給 Mina」</p>
+    </div>
+    <div class="email-preview" id="email-preview">
+      <div class="email-header">
+        <div class="email-header-row"><span class="email-label">寄件人</span><span class="email-val">Shirleen &lt;operation.xm@dineoneone.us&gt;</span></div>
+        <div class="email-header-row"><span class="email-label">收件人</span><span class="email-val">Mina &lt;mina@dineoneone.us&gt;</span></div>
+        <div class="email-header-row"><span class="email-label">主旨</span><span class="email-val" id="email-subject"></span></div>
+      </div>
+      <div class="email-body" id="email-body"></div>
+    </div>
+    <div id="action-row" style="display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+      <button class="email-btn" onclick="sendEmail()"><i class="ti ti-send"></i> 開啟郵件寄給 Mina</button>
+      <button class="btn-secondary" onclick="copyEmail()"><i class="ti ti-copy"></i> 複製內容</button>
+    </div>
+  </div>
+
+  <div id="page-issues" class="page">
+    <div class="section">
+      <div class="section-title" style="justify-content:space-between">
+        <span><i class="ti ti-list-check"></i> 進行中事項</span>
+        <button class="add-btn" onclick="toggleNewIssue()"><i class="ti ti-plus"></i> 新增</button>
+      </div>
+      <div class="new-issue-form" id="new-issue-form">
+        <div class="field"><label>事項名稱<span class="req">*</span></label><input type="text" id="ni-title" placeholder="描述這件事"></div>
+        <div class="row">
+          <div class="field"><label>分類</label>
+            <select id="ni-cat"><option>店內事務</option><option>人力與訓練</option><option>供應商</option><option>許可與證照</option><option>承包商維修</option><option>開店準備</option><option>其他</option></select>
+          </div>
+          <div class="field"><label>狀態</label>
+            <select id="ni-status"><option>進行中</option><option>等待回覆</option><option>卡住</option><option>延誤</option><option>已完成</option></select>
+          </div>
+        </div>
+        <div class="field"><label>級別</label>
+          <div class="level-select" id="ni-level-opts">
+            <div class="level-opt" data-level="0" onclick="selectLevel(this)">零級－立即</div>
+            <div class="level-opt" data-level="1" onclick="selectLevel(this)">一級－今日</div>
+            <div class="level-opt" data-level="2" onclick="selectLevel(this)">二級－例行</div>
+            <div class="level-opt" data-level="3" onclick="selectLevel(this)">三級－低優先</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label>下一步</label><input type="text" id="ni-next" placeholder="接下來要做什麼"></div>
+          <div class="field"><label>截止日</label><input type="date" id="ni-due"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:4px">
+          <button class="btn-secondary btn-sm" onclick="addIssue()">新增</button>
+          <button class="btn-secondary btn-sm" onclick="toggleNewIssue()">取消</button>
+        </div>
+      </div>
+      <div class="issues-list" id="issues-list"></div>
+    </div>
+  </div>
+
+  <div id="page-dashboard" class="page">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem">
+      <div class="section" style="text-align:center;padding:1rem"><div style="font-size:11px;color:#888;margin-bottom:4px">零級事項</div><div style="font-size:28px;font-weight:500;color:#A32D2D" id="dash-zero">0</div></div>
+      <div class="section" style="text-align:center;padding:1rem"><div style="font-size:11px;color:#888;margin-bottom:4px">一級事項</div><div style="font-size:28px;font-weight:500;color:#854F0B" id="dash-one">0</div></div>
+      <div class="section" style="text-align:center;padding:1rem"><div style="font-size:11px;color:#888;margin-bottom:4px">卡住 / 延誤</div><div style="font-size:28px;font-weight:500;color:#E24B4A" id="dash-blocked">0</div></div>
+      <div class="section" style="text-align:center;padding:1rem"><div style="font-size:11px;color:#888;margin-bottom:4px">本月已完成</div><div style="font-size:28px;font-weight:500;color:#3B6D11" id="dash-done">0</div></div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-alert-circle"></i> 需要關注的事項</div>
+      <div class="issues-list" id="dash-issues"></div>
+      <div id="dash-empty" style="font-size:13px;color:#888;text-align:center;padding:1rem;display:none">目前沒有需要立即關注的事項</div>
+    </div>
+    <div class="section">
+      <div class="section-title"><i class="ti ti-mail"></i> 最近寄出的同步</div>
+      <div id="dash-syncs" style="font-size:13px;color:#888">尚無同步紀錄</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const FROM_EMAIL="operation.xm@dineoneone.us",FROM_NAME="Shirleen",MINA_EMAIL="mina@dineoneone.us";
+const LEVEL_BADGE=["badge-red","badge-amber","badge-blue","badge-gray"];
+const LEVEL_SHORT=["零級","一級","二級","三級"];
+const STATUS_DOT={進行中:"dot-blue",等待回覆:"dot-amber",卡住:"dot-red",延誤:"dot-red",已完成:"dot-green"};
+let issues=[
+  {id:1,title:"外場新人面試及報到",cat:"人力與訓練",level:0,status:"等待回覆",next:"確認面試時間（預計 6/5）",due:""},
+  {id:2,title:"包飯糰新人面試及報到",cat:"人力與訓練",level:0,status:"等待回覆",next:"Tao 確認面試時間",due:""},
+  {id:3,title:"Sunnyvale 管理表格優化",cat:"店內事務",level:0,status:"進行中",next:"繼續跟進追蹤",due:""},
+  {id:4,title:"Campbell 庫存下單（紅茶、肉鬆）",cat:"供應商",level:0,status:"進行中",next:"已提醒 Mina 下單",due:""},
+  {id:5,title:"San Jose 門市開賣",cat:"開店準備",level:1,status:"延誤",next:"確認確切開業時間",due:""},
+  {id:6,title:"香腸飯糰販售（平日限定）",cat:"店內事務",level:1,status:"延誤",next:"待工程師確認系統設定",due:""},
+  {id:7,title:"鮮奶茶上架時間確認",cat:"店內事務",level:1,status:"延誤",next:"確認下次上架時間",due:""},
+  {id:8,title:"Mandy / 麥哥 / Hipolito 補填資料表",cat:"人力與訓練",level:0,status:"進行中",next:"請 Tao 提醒三人補填",due:""},
+  {id:9,title:"卡滋和油條加蓋落實確認",cat:"店內事務",level:1,status:"進行中",next:"確認每日拍照上傳",due:""},
+];
+let syncs=[],selectedYN="",selectedLevel=-1,nextId=10;
+let currentEmailSubject="",currentEmailBody="";
+
+function fmt(d){return new Date(d).toLocaleDateString("zh-TW",{year:"numeric",month:"long",day:"numeric",weekday:"short"})}
+document.getElementById("today-date").textContent=fmt(new Date());
+document.getElementById("f-date").value=new Date().toISOString().split("T")[0];
+
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500)}
+function switchTab(t){
+  document.querySelectorAll(".tab").forEach((el,i)=>el.classList.toggle("active",["daily","issues","dashboard"][i]===t));
+  document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+  document.getElementById("page-"+t).classList.add("active");
+  if(t==="issues")renderIssues();if(t==="dashboard")renderDash();
+}
+function toggleYN(v){selectedYN=v;document.getElementById("yn-yes").className="level-opt"+(v==="yes"?" sel-0":"");document.getElementById("yn-no").className="level-opt"+(v==="no"?" sel-2":"");document.getElementById("f-manager-wrap").style.display=v==="yes"?"block":"none"}
+function selectLevel(el){document.querySelectorAll("#ni-level-opts .level-opt").forEach(e=>e.className="level-opt");selectedLevel=parseInt(el.dataset.level);el.className="level-opt sel-"+selectedLevel}
+function toggleNewIssue(){const f=document.getElementById("new-issue-form");f.style.display=f.style.display==="block"?"none":"block"}
+function addIssue(){
+  const title=document.getElementById("ni-title").value.trim();
+  if(!title){showToast("請填寫事項名稱");return;}
+  issues.unshift({id:nextId++,title,cat:document.getElementById("ni-cat").value,level:selectedLevel>=0?selectedLevel:2,status:document.getElementById("ni-status").value,next:document.getElementById("ni-next").value,due:document.getElementById("ni-due").value});
+  document.getElementById("ni-title").value="";document.getElementById("ni-next").value="";document.getElementById("ni-due").value="";
+  selectedLevel=-1;document.querySelectorAll("#ni-level-opts .level-opt").forEach(e=>e.className="level-opt");
+  toggleNewIssue();renderIssues();showToast("事項已新增");
+}
+function updateStatus(id,val){const i=issues.find(i=>i.id===id);if(i)i.status=val;}
+function renderIssues(){
+  document.getElementById("issues-list").innerHTML=[...issues].sort((a,b)=>a.level-b.level).map(i=>`
+    <div class="issue-item">
+      <div class="issue-top"><div class="status-dot ${STATUS_DOT[i.status]||"dot-gray"}"></div><div class="issue-title">${i.title}</div><span class="badge ${LEVEL_BADGE[i.level]}">${LEVEL_SHORT[i.level]}</span></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span style="font-size:11px;color:#888">${i.cat}</span>
+        <select onchange="updateStatus(${i.id},this.value)" style="font-size:11px;padding:2px 6px;height:24px;border-radius:4px;border:0.5px solid #DCDCDC;background:#fff;color:#2D2D2D;font-family:inherit">
+          ${["進行中","等待回覆","卡住","延誤","已完成"].map(s=>`<option ${i.status===s?"selected":""}>${s}</option>`).join("")}
+        </select>
+        ${i.next?`<span style="font-size:11px;color:#888">→ ${i.next}</span>`:""}
+      </div>
+    </div>`).join("");
+}
+function renderDash(){
+  document.getElementById("dash-zero").textContent=issues.filter(i=>i.level===0&&i.status!=="已完成").length;
+  document.getElementById("dash-one").textContent=issues.filter(i=>i.level===1&&i.status!=="已完成").length;
+  document.getElementById("dash-blocked").textContent=issues.filter(i=>["卡住","延誤"].includes(i.status)).length;
+  document.getElementById("dash-done").textContent=issues.filter(i=>i.status==="已完成").length;
+  const urgent=issues.filter(i=>(i.level<=1&&i.status!=="已完成")||["卡住","延誤"].includes(i.status));
+  const dl=document.getElementById("dash-issues"),de=document.getElementById("dash-empty");
+  if(!urgent.length){dl.innerHTML="";de.style.display="block";}
+  else{de.style.display="none";dl.innerHTML=urgent.slice(0,6).map(i=>`
+    <div class="issue-item">
+      <div class="issue-top"><div class="status-dot ${STATUS_DOT[i.status]||"dot-gray"}"></div><div class="issue-title">${i.title}</div><span class="badge ${LEVEL_BADGE[i.level]}">${LEVEL_SHORT[i.level]}</span></div>
+      <div style="font-size:11px;color:#888">${i.status}${i.next?" → "+i.next:""}</div>
+    </div>`).join("");}
+  const ds=document.getElementById("dash-syncs");
+  if(!syncs.length){ds.textContent="尚無同步紀錄";}
+  else{ds.innerHTML=syncs.slice(-3).reverse().map(s=>`
+    <div style="padding:8px 0;border-bottom:0.5px solid #E0E0E0">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:12px;font-weight:500">${fmt(s.date)} · ${s.time}</span>
+        <span style="font-size:11px;padding:2px 8px;background:${s.yn==="yes"?"#FCEBEB":"#EAF3DE"};color:${s.yn==="yes"?"#A32D2D":"#3B6D11"};border-radius:20px">${s.yn==="yes"?"需介入":"無需介入"}</span>
+      </div>
+      <div style="font-size:12px;color:#888;margin-top:3px">${s.p1}</div>
+    </div>`).join("");}
+}
+function submitDaily(){
+  const date=document.getElementById("f-date").value,time=document.getElementById("f-time").value,p1=document.getElementById("f-p1").value.trim();
+  if(!date||!time||!p1){showToast("請填寫日期、填寫時間與第一優先事項");return;}
+  const g=id=>document.getElementById(id).value.trim();
+  const dateLabel=fmt(date);
+  const urgentIssues=issues.filter(i=>i.level<=1&&i.status!=="已完成");
+  currentEmailSubject=`【小滿運營同步】${dateLabel}`;
+  const L=[];
+  L.push(`Mina 好，`);L.push(`以下是 ${dateLabel}（${time}）的運營同步報告。`);L.push(``);
+  L.push(`━━━ 今日前三重要事項 ━━━`);L.push(`1. ${p1}`);
+  if(g("f-p2"))L.push(`2. ${g("f-p2")}`);if(g("f-p3"))L.push(`3. ${g("f-p3")}`);
+  if(g("f-urgent")||g("f-deadline")){L.push(``);L.push(`━━━ 零級 / 一級事項 ━━━`);if(g("f-urgent"))L.push(g("f-urgent"));if(g("f-deadline"))L.push(`截止：${g("f-deadline")}`);}
+  if(g("f-events")){L.push(``);L.push(`━━━ 今日發生 ━━━`);L.push(g("f-events"));}
+  if(g("f-pending")){L.push(``);L.push(`━━━ 昨日未完成 → 今日推進 ━━━`);L.push(g("f-pending"));}
+  if(g("f-done")){L.push(``);L.push(`━━━ 今日已完成 ━━━`);L.push(g("f-done"));}
+  if(g("f-block")||g("f-next")){L.push(``);L.push(`━━━ 卡點與下一步 ━━━`);if(g("f-block"))L.push(`卡點：${g("f-block")}`);if(g("f-next"))L.push(`下一步：${g("f-next")}`);if(g("f-report"))L.push(`下次回報：${g("f-report")}`);}
+  if(urgentIssues.length){L.push(``);L.push(`━━━ 目前高優先進行中事項 ━━━`);urgentIssues.slice(0,5).forEach(i=>L.push(`【${["零級","一級"][i.level]}｜${i.status}】${i.title}${i.next?" → "+i.next:""}`));}
+  L.push(``);L.push(`━━━ 需要 Mina 介入 ━━━`);
+  if(selectedYN==="yes"){L.push(`是`);if(g("f-manager"))L.push(g("f-manager"));}else L.push(`否，目前可自行處理`);
+  L.push(``);L.push(`—`);L.push(`${FROM_NAME} | 小滿運營顧問`);L.push(FROM_EMAIL);
+  currentEmailBody=L.join("\n");
+  syncs.push({date,time,p1,yn:selectedYN});
+  document.getElementById("email-subject").textContent=currentEmailSubject;
+  document.getElementById("email-body").textContent=currentEmailBody;
+  document.getElementById("daily-success").style.display="block";
+  document.getElementById("email-preview").style.display="block";
+  document.getElementById("action-row").style.display="flex";
+  document.getElementById("daily-success").scrollIntoView({behavior:"smooth"});
+}
+function sendEmail(){window.open(`mailto:${MINA_EMAIL}?subject=${encodeURIComponent(currentEmailSubject)}&body=${encodeURIComponent(currentEmailBody)}`);}
+function copyEmail(){navigator.clipboard.writeText(`寄件人：${FROM_NAME} <${FROM_EMAIL}>\n收件人：${MINA_EMAIL}\n主旨：${currentEmailSubject}\n\n${currentEmailBody}`).then(()=>showToast("已複製！"));}
+renderIssues();renderDash();
+</script>
+</body>
+</html>
